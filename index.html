@@ -942,13 +942,11 @@ function mostrarNatal(forcar){
     var hoje = h.getFullYear() + '-' +
       ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
     if (hoje < NATAL.de || hoje > NATAL.a) return;
-    try { if (localStorage.getItem('mc-natal') === NATAL.de) return; } catch(e) {}
     var hash = location.hash || '';
     if (hash === '#privacidade' || hash.indexOf('#p-') === 0) return;
   }
   xm.hidden = false;
   document.body.style.overflow = 'hidden';
-  try { localStorage.setItem('mc-natal', NATAL.de); } catch(e) {}
   document.getElementById('xm-ok').focus();
 }
 function fecharNatal(){
